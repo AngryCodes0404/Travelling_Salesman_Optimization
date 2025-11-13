@@ -17,7 +17,7 @@ class DivideConquer:
 
     def solve(self, cities):
         if len(cities) < 1:
-            raise Exception('recursing on cities length < 0')
+            raise Exception("recursing on cities length < 0")
         elif len(cities) == 1:
             return cities[0]
         elif len(cities) == 2:
@@ -31,15 +31,15 @@ class DivideConquer:
             x = []
             y = []
             fig = plt.figure(0)
-            fig.suptitle('Divide and Conquer TSP')
+            fig.suptitle("Divide and Conquer TSP")
             for c1, c2 in merge:
                 x.append(c1.x)
                 x.append(c2.x)
                 y.append(c1.y)
                 y.append(c2.y)
-                plt.plot([c1.x, c2.x], [c1.y, c2.y], 'c')
+                plt.plot([c1.x, c2.x], [c1.y, c2.y], "c")
 
-            plt.plot(x, y, 'ro')
+            plt.plot(x, y, "ro")
             plt.draw()
             plt.pause(0.1)
             return merge
@@ -49,7 +49,9 @@ class DivideConquer:
         cities_by_x = sorted(cities, key=lambda city: city.x)
         cities_by_y = sorted(cities, key=lambda city: city.y)
         middle_length = len(cities_by_x) // 2
-        if abs(cities_by_x[0].x - cities_by_x[-1].x) > abs(cities_by_y[0].y - cities_by_y[-1].y):
+        if abs(cities_by_x[0].x - cities_by_x[-1].x) > abs(
+            cities_by_y[0].y - cities_by_y[-1].y
+        ):
             return cities_by_x[:middle_length], cities_by_x[middle_length:]
         else:
             return cities_by_y[:middle_length], cities_by_y[middle_length:]
@@ -62,10 +64,18 @@ class DivideConquer:
         min_cost = math.inf
         for edge_1_index, (city_00, city_01) in enumerate(graph_1):
             for edge_2_index, (city_10, city_11) in enumerate(graph_2):
-                cost = city_00.distance(city_10) + city_01.distance(city_11) - \
-                       city_00.distance(city_01) - city_01.distance(city_10)
-                cost2 = city_00.distance(city_11) + city_01.distance(city_10) - \
-                        city_00.distance(city_01) - city_01.distance(city_10)
+                cost = (
+                    city_00.distance(city_10)
+                    + city_01.distance(city_11)
+                    - city_00.distance(city_01)
+                    - city_01.distance(city_10)
+                )
+                cost2 = (
+                    city_00.distance(city_11)
+                    + city_01.distance(city_10)
+                    - city_00.distance(city_01)
+                    - city_01.distance(city_10)
+                )
                 if cost < min_cost:
                     min_cost = cost
                     min_edge_1 = (city_00, city_10)
@@ -97,13 +107,13 @@ if __name__ == "__main__":
         x = []
         y = []
         fig = plt.figure(0)
-        fig.suptitle('Divide and Conquer TSP')
+        fig.suptitle("Divide and Conquer TSP")
         for c1, c2 in divideConquer.route:
             x.append(c1.x)
             x.append(c2.x)
             y.append(c1.y)
             y.append(c2.y)
-            plt.plot([c1.x, c2.x], [c1.y, c2.y], 'g')
+            plt.plot([c1.x, c2.x], [c1.y, c2.y], "g")
 
-        plt.plot(x, y, 'ro')
+        plt.plot(x, y, "ro")
         plt.show(block=True)
